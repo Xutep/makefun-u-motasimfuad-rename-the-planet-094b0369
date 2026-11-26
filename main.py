@@ -15,6 +15,11 @@ ENTRY = (
     "\u2014 it was wearing rings before rings were cool."
 )
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space. Fail loudly instead of writing an invalid entry.
+assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
+assert ENTRY.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
